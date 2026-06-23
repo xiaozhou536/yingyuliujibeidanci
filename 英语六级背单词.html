@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>六级单词背诵器</title>
+    <style>
+        *{margin:0;padding:0;font-family:微软雅黑;}
+        body{text-align:center;padding:80px 20px;background:#f0f6ff;}
+        .box{width:480px;margin:0 auto;padding:40px 20px;background:#fff;border-radius:12px;box-shadow:0 0 8px #cce0ff;}
+        #count{font-size:26px;color:#f56c6c;margin:10px 0;}
+        #word{font-size:34px;margin-bottom:10px;color:#224477;font-weight:bold;}
+        #mean{font-size:20px;color:#555;margin-bottom:30px;min-height:26px;}
+        button{padding:10px 22px;margin:0 8px;border:none;border-radius:6px;font-size:16px;cursor:pointer;}
+        #start{background:#3478e8;color:#fff;}
+        #pause{background:#ff9500;color:#fff;}
+        #reset{background:#666;color:#fff;}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>六级高频单词速背</h2>
+        <div id="count">倒计时：5</div>
+        <div id="word">abundant</div>
+        <div id="mean">adj.大量的，丰盛的</div>
+        <div>
+            <button id="start">开始</button>
+            <button id="pause">暂停</button>
+            <button id="reset">重置</button>
+        </div>
+    </div>
+
+<script>
+    const wordList = [
+        {w:"abundant",m:"adj.大量的，丰盛的"},
+        {w:"accelerate",m:"v.加速，促进"},
+        {w:"adequate",m:"adj.足够的，适当的"},
+        {w:"barrier",m:"n.障碍，屏障"},
+        {w:"dilemma",m:"n.困境，进退两难"},
+        {w:"eliminate",m:"v.消除，排除"},
+        {w:"fluctuate",m:"v.波动，起伏"},
+        {w:"generosity",m:"n.慷慨，大方"}
+    ]
+    let index = 0;
+    let totalTimer = null;
+    let countTimer = null;
+    let countNum = 5;
+    const wordDom = document.getElementById("word");
+    const meanDom = document.getElementById("mean");
+    const countDom = document.getElementById("count");
+
+    function showWord(){
+        wordDom.innerText = wordList[index].w;
+        meanDom.innerText = wordList[index].m;
+        resetCount();
+    }
+
+    function resetCount(){
+        countNum = 5;
+        countDom.innerText = `倒计时：${countNum}`;
+    }
+
+    function clearAllTimer(){
+        clearInterval(totalTimer);
+        clearInterval(countTimer);
+    }
+
+    function startLoop(){
+        clearAllTimer();
+        // 每秒倒计时数字
+        countTimer = setInterval(()=>{
+            countNum--;
+            countDom.innerText = `倒计时：${countNum}`;
+        },1000)
+        // 5秒切换单词
+        totalTimer = setInterval(()=>{
+            index++;
+            if(index >= wordList.length) index = 0;
+            showWord();
+        },5000)
+    }
+
+    // 按钮绑定
+    document.getElementById("start").onclick = startLoop;
+    document.getElementById("pause").onclick = clearAllTimer;
+    document.getElementById("reset").onclick = ()=>{
+        clearAllTimer();
+        index = 0;
+        showWord();
+    }
+    showWord();
+</script>
+</body>
+</html>
